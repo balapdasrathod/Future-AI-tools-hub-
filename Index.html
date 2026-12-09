@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Future AI Tools Hub — 10 Free Tools</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; margin: 0; background: #0b1120; color: #f8fafc; padding: 14px; }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    header { text-align: center; padding: 12px 0 18px; }
+    header h1 { margin: 0; font-size: 1.65rem; color: #38bdf8; }
+    header p { margin: 6px 0 0; color: #94a3b8; font-size: 0.92rem; }
+    .search { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #fff; margin-bottom: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 8px; margin-bottom: 16px; }
+    .tool-btn { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; padding: 10px 8px; border-radius: 10px; font-size: 0.85rem; cursor: pointer; text-align: left; }
+    .tool-btn.active { background: #2563eb; border-color: #60a5fa; color: #fff; font-weight: bold; }
+    .panel { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 16px; display: none; }
+    .panel.active { display: block; }
+    h2 { margin-top: 0; font-size: 1.2rem; color: #f8fafc; }
+    label { display: block; margin-top: 10px; font-size: 0.85rem; color: #cbd5e1; }
+    input, textarea, select { width: 100%; margin-top: 5px; padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; font-size: 0.95rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    button.run { background: #16a34a; color: #fff; border: none; padding: 10px 16px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+    button.copy { background: #334155; color: #fff; border: none; padding: 10px 14px; border-radius: 8px; cursor: pointer; }
+    .out { margin-top: 14px; padding: 12px; background: #0f172a; border: 1px dashed #475569; border-radius: 8px; white-space: pre-wrap; font-size: 0.92rem; line-height: 1.45; }
+    canvas { max-width: 100%; border-radius: 8px; margin-top: 12px; border: 1px solid #475569; background: #0f172a; }
+    footer { text-align: center; margin-top: 22px; color: #64748b; font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Future AI Tools Hub</h1>
+      <p>10 Free Browser-Powered Tools for Students, Creators &amp; Builders</p>
+    </header>
+
+    <input id="searchBox" class="search" placeholder="Search tool (e.g., Voice, Maths, Logo, Poster, PPT)..." oninput="filterTools()" />
+
+    <div class="grid" id="toolGrid">
+      <button class="tool-btn active" data-name="voice reader speech" onclick="openTool('t1', this)">1. Voice Reader</button>
+      <button class="tool-btn" data-name="maths assistant calculator" onclick="openTool('t2', this)">2. Maths Assistant</button>
+      <button class="tool-btn" data-name="grammar text checker cleaner" onclick="openTool('t3', this)">3. Text &amp; Grammar</button>
+      <button class="tool-btn" data-name="story writer script" onclick="openTool('t4', this)">4. Story Writer</button>
+      <button class="tool-btn" data-name="ppt maker slides presentation" onclick="openTool('t5', this)">5. PPT Outline Maker</button>
+      <button class="tool-btn" data-name="code generator html css" onclick="openTool('t6', this)">6. Code Generator</button>
+      <button class="tool-btn" data-name="website builder html" onclick="openTool('t7', this)">7. Website Builder</button>
+      <button class="tool-btn" data-name="logo maker brand" onclick="openTool('t8', this)">8. Logo Maker</button>
+      <button class="tool-btn" data-name="poster thumbnail maker" onclick="openTool('t9', this)">9. Poster &amp; Thumbnail</button>
+      <button class="tool-btn" data-name="prompt translation helper" onclick="openTool('t10', this)">10. Prompt &amp; Phrase</button>
+    </div>
+
+    <!-- 1. Voice Reader -->
+    <div id="t1" class="panel active">
+      <h2>1. AI Voice Reader</h2>
+      <label>Enter text to speak aloud</label>
+      <textarea id="vText" rows="4" placeholder="Type anything here..."></textarea>
+      <label>Speed: <span id="rateVal">1.0</span>x</label>
+      <input type="range" id="vRate" min="0.6" max="1.6" step="0.1" value="1.0" oninput="document.getElementById('rateVal').textContent=this.value" />
+      <div class="btn-row">
+        <button class="run" onclick="runVoice()">Speak Now</button>
+        <button class="copy" onclick="window.speechSynthesis && window.speechSynthesis.cancel()">Stop</button>
+      </div>
+      <div class="out" id="vOut">Ready to speak using your phone browser voice.</div>
+    </div>
+
+    <!-- 2. Maths Assistant -->
+    <div id="t2" class="panel">
+      <h2>2. AI Maths Assistant</h2>
+      <label>Enter arithmetic expression (e.g., (45 * 12) + 180 / 3)</label>
+      <input id="mExpr" placeholder="Example: 25 * 16 + 40" />
+      <div class="btn-row">
+        <button class="run" onclick="runMaths()">Calculate</button>
+        <button class="copy" onclick="copyText('mOut')">Copy</button>
+      </div>
+      <div class="out" id="mOut">Result will appear here.</div>
+    </div>
+
+    <!-- 3. Text & Grammar Helper -->
+    <div id="t3" class="panel">
+      <h2>3. Text &amp; Grammar Formatter</h2>
+      <label>Paste your paragraph</label>
+      <textarea id="gText" rows="4" placeholder="paste unformatted text here..."></textarea>
+      <div class="btn-row">
+        <button class="run" onclick="runGrammar()">Fix Spacing &amp; Case</button>
+        <button class="copy" onclick="copyText('gOut')">Copy</button>
+      </div>
+      <div class="out" id="gOut">Formatted text &amp; word count will appear here.</div>
+    </div>
+
+    <!-- 4. Story Writer -->
+    <div id="t4" class="panel">
+      <h2>4. Story &amp; Script Outline Writer</h2>
+      <label>Story Topic or Main Idea</label>
+      <input id="sTopic" placeholder="e.g., A student builds a smart safety device" />
+      <label>Genre</label>
+      <select id="sGenre">
+        <option>Inspirational</option>
+        <option>Sci-Fi / Future</option>
+        <option>Mystery</option>
+        <option>Comedy</option>
+      </select>
+      <div class="btn-row">
+        <button class="run" onclick="runStory()">Generate Story Plan</button>
+        <button class="copy" onclick="copyText('sOut')">Copy</button>
+      </div>
+      <div class="out" id="sOut">Your structured story outline will appear here.</div>
+    </div>
+
+    <!-- 5. PPT Outline Maker -->
+    <div id="t5" class="panel">
+      <h2>5. PPT Presentation Slide Maker</h2>
+      <label>Presentation Topic</label>
+      <input id="pTopic" placeholder="e.g., Future of Artificial Intelligence" />
+      <div class="btn-row">
+        <button class="run" onclick="runPPT()">Create 6-Slide Outline</button>
+        <button class="copy" onclick="copyText('pOut')">Copy</button>
+      </div>
+      <div class="out" id="pOut">Slide-by-slide content will appear here.</div>
+    </div>
+
+    <!-- 6. Code Generator -->
+    <div id="t6" class="panel">
+      <h2>6. HTML/CSS Snippet Generator</h2>
+      <label>Choose Component</label>
+      <select id="cType">
+        <option value="btn">Gradient Action Button</option>
+        <option value="card">Modern Feature Card</option>
+        <option value="form">Simple Contact Form</option>
+      </select>
+      <div class="btn-row">
+        <button class="run" onclick="runCode()">Generate Code</button>
+        <button class="copy" onclick="copyText('cOut')">Copy Code</button>
+      </div>
+      <div class="out" id="cOut">Select a component and tap Generate Code.</div>
+    </div>
+
+    <!-- 7. Website Builder -->
+    <div id="t7" class="panel">
+      <h2>7. Mini Website HTML Builder</h2>
+      <label>Website Title</label>
+      <input id="wTitle" placeholder="My Portfolio or Shop" />
+      <label>Short Tagline</label>
+      <input id="wDesc" placeholder="Welcome to my official page!" />
+      <div class="btn-row">
+        <button class="run" onclick="runWebBuilder()">Build HTML Code</button>
+        <button class="copy" onclick="copyText('wOut')">Copy HTML</button>
+      </div>
+      <div class="out" id="wOut">Complete single-page HTML code will appear here.</div>
+    </div>
+
+    <!-- 8. Logo Maker -->
+    <div id="t8" class="panel">
+      <h2>8. Instant Logo Maker</h2>
+      <label>Brand Initials (1-3 letters)</label>
+      <input id="lInit" maxlength="3" value="AI" />
+      <label>Brand Name</label>
+      <input id="lName" value="Future Hub" />
+      <label>Accent Color</label>
+      <input type="color" id="lColor" value="#2563eb" />
+      <div class="btn-row">
+        <button class="run" onclick="drawLogo()">Create Logo</button>
+        <button class="copy" onclick="downloadCanvas('logoCanvas', 'logo.png')">Download PNG</button>
+      </div>
+      <canvas id="logoCanvas" width="320" height="320"></canvas>
+    </div>
+
+    <!-- 9. Poster & Thumbnail Maker -->
+    <div id="t9" class="panel">
+      <h2>9. Poster &amp; Thumbnail Maker (16:9)</h2>
+      <label>Main Headline</label>
+      <input id="ptHead" value="TOP 10 FREE AI TOOLS" />
+      <label>Subtitle / Badge</label>
+      <input id="ptSub" value="Try Now on Mobile • 100% Free" />
+      <label>Background Color</label>
+      <input type="color" id="ptBg" value="#1e1b4b" />
+      <div class="btn-row">
+        <button class="run" onclick="drawPoster()">Render Thumbnail</button>
+        <button class="copy" onclick="downloadCanvas('posterCanvas', 'thumbnail.png')">Download PNG</button>
+      </div>
+      <canvas id="posterCanvas" width="640" height="360"></canvas>
+    </div>
+
+    <!-- 10. Prompt & Phrase Helper -->
+    <div id="t10" class="panel">
+      <h2>10. Smart AI Prompt &amp; Phrase Builder</h2>
+      <label>What do you want to create or ask?</label>
+      <input id="prGoal" placeholder="e.g., Study timetable for Class 11 Science" />
+      <div class="btn-row">
+        <button class="run" onclick="runPrompt()">Build Pro Prompt</button>
+        <button class="copy" onclick="copyText('prOut')">Copy</button>
+      </div>
+      <div class="out" id="prOut">Optimized prompt will appear here.</div>
+    </div>
+
+    <footer>Future AI Tools Hub • Built for Mobile &amp; Web</footer>
+  </div>
+
+  <script>
+    function openTool(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+      if (id === 't8') drawLogo();
+      if (id === 't9') drawPoster();
+    }
+
+    function filterTools() {
+      const q = document.getElementById('searchBox').value.toLowerCase();
+      document.querySelectorAll('.tool-btn').forEach(btn => {
+        const match = btn.textContent.toLowerCase().includes(q) || btn.dataset.name.includes(q);
+        btn.style.display = match ? 'block' : 'none';
+      });
+    }
+
+    function copyText(elId) {
+      const txt = document.getElementById(elId).textContent;
+      navigator.clipboard && navigator.clipboard.writeText(txt);
+      alert('Copied to clipboard!');
+    }
+
+    function runVoice() {
+      const txt = document.getElementById('vText').value.trim();
+      const out = document.getElementById('vOut');
+      if (!('speechSynthesis' in window)) { out.textContent = 'Speech not supported in this browser.'; return; }
+      if (!txt) { out.textContent = 'Please type some text first.'; return; }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(txt);
+      u.rate = parseFloat(document.getElementById('vRate').value);
+      out.textContent = 'Speaking aloud...';
+      u.onend = () => out.textContent = 'Done speaking.';
+      window.speechSynthesis.speak(u);
+    }
+
+    function runMaths() {
+      const expr = document.getElementById('mExpr').value.trim();
+      const out = document.getElementById('mOut');
+      if (!expr || !/^[0-9+\-*/().%\s]+$/.test(expr)) {
+        out.textContent = 'Please enter valid numbers and operators (+, -, *, /, %, parentheses).';
+        return;
+      }
+      try {
+        const res = Function('"use strict";return (' + expr + ')')();
+        out.textContent = `Expression: ${expr}\nAnswer: ${res}`;
+      } catch (e) {
+        out.textContent = 'Invalid math expression. Check brackets and operators.';
+      }
+    }
+
+    function runGrammar() {
+      const raw = document.getElementById('gText').value.trim();
+      if (!raw) { document.getElementById('gOut').textContent = 'Please enter text first.'; return; }
+      let fixed = raw.replace(/\s+/g, ' ').replace(/\s+([,.!?])/g, '$1');
+      fixed = fixed.replace(/(^\w|[.!?]\s+\w)/g, c => c.toUpperCase());
+      const words = fixed.split(/\s+/).length;
+      document.getElementById('gOut').textContent = `Cleaned Text:\n${fixed}\n\nStats: ${words} words | ${fixed.length} characters`;
+    }
+
+    function runStory() {
+      const topic = document.getElementById('sTopic').value.trim() || 'A Hidden Discovery';
+      const genre = document.getElementById('sGenre').value;
+      document.getElementById('sOut').textContent =
+        `Genre: ${genre}\nTitle: ${topic}\n\nAct 1 (Setup): Introduce the main character in an everyday setting before "${topic}" changes everything.\nAct 2 (Conflict): A major obstacle tests their courage and creativity.\nAct 3 (Climax & Ending): Using a clever twist, they solve the problem and inspire others.`;
+    }
+
+    function runPPT() {
+      const topic = document.getElementById('pTopic').value.trim() || 'Artificial Intelligence';
+      document.getElementById('pOut').textContent =
+        `Slide 1: Title — ${topic} (Subtitle & Presenter)\nSlide 2: Why ${topic} Matters Today\nSlide 3: Key Features & Real-World Examples\nSlide 4: Benefits & Opportunities\nSlide 5: Challenges & Smart Solutions\nSlide 6: Conclusion & Key Takeaways`;
+    }
+
+    function runCode() {
+      const type = document.getElementById('cType').value;
+      const snippets = {
+        btn: `<button style="background:#2563eb;color:#fff;padding:12px 24px;border:none;border-radius:8px;font-weight:bold;">Get Started</button>`,
+        card: `<div style="border:1px solid #ddd;padding:16px;border-radius:12px;max-width:300px;">\n  <h3>Card Title</h3>\n  <p>Short description goes here.</p>\n</div>`,
+        form: `<form>\n  <input type="text" placeholder="Your Name" required />\n  <input type="email" placeholder="Your Email" required />\n  <button type="submit">Send</button>\n</form>`
+      };
+      document.getElementById('cOut').textContent = snippets[type];
+    }
+
+    function runWebBuilder() {
+      const title = document.getElementById('wTitle').value.trim() || 'My Website';
+      const desc = document.getElementById('wDesc').value.trim() || 'Welcome to my official site.';
+      document.getElementById('wOut').textContent =
+        `<!DOCTYPE html>\n<html>\n<head><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title></head>\n<body style="font-family:sans-serif;text-align:center;padding:40px;background:#0f172a;color:#fff;">\n  <h1>${title}</h1>\n  <p>${desc}</p>\n</body>\n</html>`;
+    }
+
+    function drawLogo() {
+      const c = document.getElementById('logoCanvas');
+      const ctx = c.getContext('2d');
+      const init = (document.getElementById('lInit').value || 'AI').toUpperCase();
+      const name = document.getElementById('lName').value || 'Future Hub';
+      const col = document.getElementById('lColor').value;
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 320, 320);
+      ctx.fillStyle = col; ctx.beginPath(); ctx.arc(160, 130, 72, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 48px Arial'; ctx.textAlign = 'center';
+      ctx.fillText(init, 160, 147);
+      ctx.font = 'bold 24px Arial'; ctx.fillText(name, 160, 250);
+    }
+
+    function drawPoster() {
+      const c = document.getElementById('posterCanvas');
+      const ctx = c.getContext('2d');
+      const head = document.getElementById('ptHead').value || 'TOP 10 AI TOOLS';
+      const sub = document.getElementById('ptSub').value || '100% Free';
+      const bg = document.getElementById('ptBg').value;
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, 640, 360);
+      ctx.fillStyle = '#facc15'; ctx.fillRect(40, 45, 560, 8);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 38px Arial'; ctx.textAlign = 'center';
+      ctx.fillText(head.slice(0, 28), 320, 175);
+      ctx.fillStyle = '#93c5fd'; ctx.font = '22px Arial';
+      ctx.fillText(sub.slice(0, 42), 320, 235);
+    }
+
+    function downloadCanvas(canvasId, filename) {
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = document.getElementById(canvasId).toDataURL('image/png');
+      link.click();
+    }
+
+    function runPrompt() {
+      const goal = document.getElementById('prGoal').value.trim() || 'daily study plan';
+      document.getElementById('prOut').textContent =
+        `Act as an expert coach. Create a clear, step-by-step plan for: "${goal}". Keep the language simple, use bullet points, and include practical examples I can apply today.`;
+    }
+  </script>
+</body>
+</html>
